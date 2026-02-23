@@ -331,6 +331,32 @@ function LoadingState() {
   );
 }
 
+function ErrorState({
+  mobile,
+  onBack,
+}: {
+  mobile: string;
+  onBack: () => void;
+}) {
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="text-center max-w-xs">
+        <AlertCircle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+        <h2 className="text-lg font-bold text-gray-800">No record found</h2>
+        <p className="text-sm text-gray-500 mt-1">
+          No interview record found for{" "}
+          <span className="font-semibold text-gray-800">{mobile}</span>.
+        </p>
+        <button
+          onClick={onBack}
+          className="mt-6 text-sm font-semibold text-indigo-600 hover:underline"
+        >
+          ← Go back
+        </button>
+      </div>
+    </div>
+  );
+}
 
 // ─── Main Report ──────────────────────────────────────────────────────────────
 
