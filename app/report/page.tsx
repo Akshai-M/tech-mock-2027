@@ -46,6 +46,53 @@ function qualVal(v: unknown): string | null {
   return s && s !== "#N/A" ? s : null;
 }
 
+function getFsLevel(rating: number) {
+  console.log(rating);
+  if (rating === 10 )
+    return {
+      label: "Excellent",
+      text: "text-blue-700",
+      bg: "bg-blue-50",
+      border: "border-blue-200",
+      bar: "bg-blue-500",
+      width: "w-full",
+    };
+    if (rating >= 7 && rating <= 10)
+      return {
+        label: "Good",
+        text: "text-emerald-700",
+        bg: "bg-emerald-50",
+        border: "border-emerald-200",
+        bar: "bg-emerald-500",
+        width: "w-5/6",
+      };
+  if (rating >= 5 && rating <= 7)
+    return {
+      label: "Average",
+      text: "text-amber-700",
+      bg: "bg-amber-50",
+      border: "border-amber-200",
+      bar: "bg-amber-400",
+      width: "w-1/2",
+    };
+  if (rating >= 1 && rating <= 5)
+    return {
+      label: "Needs Work",
+      text: "text-red-700",
+      bg: "bg-red-50",
+      border: "border-red-200",
+      bar: "bg-red-500",
+      width: "w-1/3",
+    };
+  return {
+    label: "Not Assessed",
+    text: "text-gray-500",
+    bg: "bg-gray-100",
+    border: "border-gray-200",
+    bar: "bg-gray-300",
+    width: "w-0",
+  };
+}
 function getLevel(rating: number, cutoff: number) {
   console.log(rating);
   if (rating === 5)
@@ -388,7 +435,7 @@ function Report({
   const beRating = Number(
     candidate["Overall BE Rating (1-5)\nCutoff - 2.5"] ?? 0,
   );
-  const fsLevel = getLevel(fsRating, 5);
+  const fsLevel = getFsLevel(fsRating);
   const ntLevel = getLevel(ntScore, 3);
   const feLevel = getLevel(feRating, 2.5);
   const beLevel = getLevel(beRating, 2.5);
@@ -484,21 +531,7 @@ function Report({
           <SectionLabel>Overall Performance</SectionLabel>
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
-              {/* FS Score */}
-              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
-                <RadialScore
-                  value={fsRating}
-                  max={10}
-                  color="#6366f1"
-                  label="Full Stack Score"
-                  sublabel="Cutoff: 5 / 10"
-                />
-                <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${fsLevel.text} ${fsLevel.bg} ${fsLevel.border}`}
-                >
-                  {fsLevel.label}
-                </span>
-              </div>
+              
 
               {/* Non-Tech Score */}
               <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
@@ -542,6 +575,21 @@ function Report({
                   className={`text-xs font-semibold px-3 py-1 rounded-full border ${beLevel.text} ${beLevel.bg} ${beLevel.border}`}
                 >
                   {beLevel.label}
+                </span>
+              </div>
+              {/* FS Score */}
+              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
+                <RadialScore
+                  value={fsRating}
+                  max={10}
+                  color="#6366f1"
+                  label="Full Stack Score"
+                  sublabel="Cutoff: 5 / 10"
+                />
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${fsLevel.text} ${fsLevel.bg} ${fsLevel.border}`}
+                >
+                  {fsLevel.label}
                 </span>
               </div>
             </div>
