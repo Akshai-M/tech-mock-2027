@@ -402,7 +402,34 @@ function Report({
         style={{ maxWidth: "100%" }}
       >
         {/* Profile Card */}
-        
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight tracking-tight">
+                {qualVal(candidate["Candidate Name"]) ?? "—"}
+              </h1>
+              <p className="text-sm text-gray-500 mt-1">
+                {qualVal(candidate["Candidate mail id"]) ?? "—"}&nbsp;·&nbsp;
+                {String(candidate["Mobile Number"] ?? "—")}
+              </p>
+              {qualVal(candidate["College"]) && (
+                <p className="text-sm text-gray-500">{candidate["College"]}</p>
+              )}
+            </div>
+            <span
+              className={`self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border
+              ${
+                status.toLowerCase() === "completed"
+                  ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                  : "text-gray-500 bg-gray-100 border-gray-200"
+              }`}
+            >
+              {status || "—"}
+            </span>
+          </div>
+
+         
+        </div>
 
         {/* Overall Performance */}
         
