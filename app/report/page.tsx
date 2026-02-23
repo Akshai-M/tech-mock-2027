@@ -48,7 +48,7 @@ function qualVal(v: unknown): string | null {
 
 function getFsLevel(rating: number) {
   console.log(rating);
-  if (rating === 10 )
+  if (rating === 10)
     return {
       label: "Excellent",
       text: "text-blue-700",
@@ -57,15 +57,15 @@ function getFsLevel(rating: number) {
       bar: "bg-blue-500",
       width: "w-full",
     };
-    if (rating >= 7 && rating <= 10)
-      return {
-        label: "Good",
-        text: "text-emerald-700",
-        bg: "bg-emerald-50",
-        border: "border-emerald-200",
-        bar: "bg-emerald-500",
-        width: "w-5/6",
-      };
+  if (rating >= 7 && rating <= 10)
+    return {
+      label: "Good",
+      text: "text-emerald-700",
+      bg: "bg-emerald-50",
+      border: "border-emerald-200",
+      bar: "bg-emerald-500",
+      width: "w-5/6",
+    };
   if (rating >= 5 && rating <= 7)
     return {
       label: "Average",
@@ -531,8 +531,6 @@ function Report({
           <SectionLabel>Overall Performance</SectionLabel>
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
-              
-
               {/* Non-Tech Score */}
               <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
                 <RadialScore
