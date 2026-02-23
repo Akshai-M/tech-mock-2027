@@ -87,7 +87,50 @@ function getLevel(rating: number, cutoff: number) {
 
 // ─── Skill config ─────────────────────────────────────────────────────────────
 
-
+const SKILLS = [
+  {
+    name: "HTML & CSS",
+    theoryKey: "HTML & CSS Theory",
+    codingKey: "",
+    ratingKey: "HTML Coding Overall Rating",
+    cutoff: 2.5,
+  },
+  {
+    name: "JavaScript",
+    theoryKey: "Java Script Theory",
+    codingKey: "JavaScript Coding-Medium",
+    ratingKey: "JavaScript Overall Coding\nRating",
+    cutoff: 2.5,
+  },
+  {
+    name: "React",
+    theoryKey: "React Theory",
+    codingKey: "React Coding-Medium",
+    ratingKey: "React Overall Coding\nRating",
+    cutoff: 2.5,
+  },
+  {
+    name: "Node.js",
+    theoryKey: "Node Theory",
+    codingKey: "Node Coding-Medium",
+    ratingKey: "Node Overall Coding Rating",
+    cutoff: 2.5,
+  },
+  {
+    name: "SQL",
+    theoryKey: "SQL Theory",
+    codingKey: "SQL Coding-Medium",
+    ratingKey: "SQL Overall Coding\nRating",
+    cutoff: 2.5,
+  },
+  {
+    name: "Python",
+    theoryKey: "Python Theory",
+    codingKey: "Python-Medium",
+    ratingKey: "Python Overall Coding Rating",
+    cutoff: 2.5,
+  },
+] as const;
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
