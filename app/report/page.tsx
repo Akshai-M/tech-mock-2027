@@ -465,7 +465,76 @@ function Report({
         </div>
 
         {/* Overall Performance */}
-        
+        <div>
+          <SectionLabel>Overall Performance</SectionLabel>
+          <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+              {/* FS Score */}
+              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
+                <RadialScore
+                  value={fsRating}
+                  max={10}
+                  color="#6366f1"
+                  label="Full Stack Score"
+                  sublabel="Cutoff: 5 / 10"
+                />
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${fsLevel.text} ${fsLevel.bg} ${fsLevel.border}`}
+                >
+                  {fsLevel.label}
+                </span>
+              </div>
+
+              {/* Non-Tech Score */}
+              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
+                <RadialScore
+                  value={ntScore}
+                  max={5}
+                  color="#f59e0b"
+                  label="Non-Tech Score"
+                  sublabel="Cutoff: 3 / 5"
+                />
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${ntLevel.text} ${ntLevel.bg} ${ntLevel.border}`}
+                >
+                  {ntLevel.label}
+                </span>
+              </div>
+
+              {/* Summary + Recording */}
+              <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">
+                <div>
+                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                    Summary
+                  </p>
+                  <div className="space-y-2">
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      - Self Introduction:{" "}
+                      <span className="font-semibold text-gray-800">
+                        {qualVal(candidate["Self Introduction"]) ?? "—"}
+                      </span>
+                      <br />
+                    </p>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      - Project Explanation:{" "}
+                      <span className="font-semibold text-gray-800">
+                        {qualVal(candidate["Project Explanation"]) ?? "—"}
+                      </span>
+                      <br />
+                    </p>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      - Communication:{" "}
+                      <span className="font-semibold text-gray-800">
+                        {qualVal(candidate["Communication"]) ?? "—"}
+                      </span>
+                      <br />
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div>
           <SectionLabel>Soft Skills</SectionLabel>
