@@ -192,7 +192,42 @@ function RadialScore({
   }, [value]);
 
   return (
-    
+    <div className="flex flex-col items-center gap-3">
+      <div className="relative" style={{ width: size, height: size }}>
+        <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            stroke="#e5e7eb"
+            strokeWidth={sw}
+          />
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            stroke={color}
+            strokeWidth={sw}
+            strokeDasharray={circ}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+            style={{ transition: "stroke-dashoffset 0.04s linear" }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-xl font-bold text-gray-900 leading-none">
+            {anim.toFixed(1)}
+          </span>
+          <span className="text-[10px] text-gray-400 font-medium">/{max}</span>
+        </div>
+      </div>
+      <div className="text-center">
+        <p className="text-sm font-semibold text-gray-700">{label}</p>
+        <p className="text-xs text-gray-400 mt-0.5">{sublabel}</p>
+      </div>
+    </div>
   );
 }
 
