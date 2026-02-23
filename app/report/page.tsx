@@ -382,8 +382,12 @@ function Report({
   const ntScore = Number(
     candidate["Final Non tech score\n(cut off - avg 3)"] ?? 0,
   );
-  const feRating = Number(candidate["Overall FE Rating (1-5)\nCutoff - 2.5"] ?? 0);
-  const beRating = Number(candidate["Overall BE Rating (1-5)\nCutoff - 2.5"] ?? 0);
+  const feRating = Number(
+    candidate["Overall FE Rating (1-5)\nCutoff - 2.5"] ?? 0,
+  );
+  const beRating = Number(
+    candidate["Overall BE Rating (1-5)\nCutoff - 2.5"] ?? 0,
+  );
   const fsLevel = getLevel(fsRating, 5);
   const ntLevel = getLevel(ntScore, 3);
   const feLevel = getLevel(feRating, 2.5);
