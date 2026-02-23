@@ -300,7 +300,23 @@ function SkillCard({
   );
 }
 
-
+function SoftSkillCard({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | null;
+}) {
+  if (!value) return null;
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-2">
+        {label}
+      </p>
+      <p className="text-sm text-black leading-relaxed">{value}</p>
+    </div>
+  );
+}
 
 // ─── States ───────────────────────────────────────────────────────────────────
 
