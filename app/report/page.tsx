@@ -475,7 +475,16 @@ function Report({
         {/* Soft Skills */}
 
         {/* Interviewer Feedback */}
-     
+        {feedback && (
+          <div>
+            <SectionLabel>Interviewer Feedback</SectionLabel>
+            <div className="bg-white border border-gray-200 border-l-4 border-l-indigo-500 rounded-2xl p-6 shadow-sm">
+              <p className="text-sm text-black normal-case leading-relaxed mb-4">
+                {feedback[0].toUpperCase() + feedback.slice(1)}
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Footer */}
         <p className="text-center text-xs text-gray-400 pt-4">
