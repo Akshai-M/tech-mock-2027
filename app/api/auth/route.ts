@@ -21,6 +21,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ token });
     }
 
+    if (mobileRaw && mobileRaw.length <= 10) {
+        console.log(mobileRaw, "student")
+      const cleaned = mobileRaw.replace(/\D/g, "");
+      if (!/^[0-9]{10,12}$/.test(cleaned)) {
+        return NextResponse.json({ error: "Invalid mobile" }, { status: 400 });
+      }
+      return NextResponse.json({ mobile: cleaned });
+    }
 
     return NextResponse.json({ error: "Missing credentials" }, { status: 400 });
   } catch (err: any) {
