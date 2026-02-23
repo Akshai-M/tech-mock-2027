@@ -467,7 +467,23 @@ function Report({
         {/* Overall Performance */}
         
 
-       
+        <div>
+          <SectionLabel>Soft Skills</SectionLabel>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <SoftSkillCard
+              label="Self Introduction"
+              value={qualVal(candidate["Self Introduction"])}
+            />
+            <SoftSkillCard
+              label="Project Explanation"
+              value={qualVal(candidate["Project Explanation"])}
+            />
+            <SoftSkillCard
+              label="Communication"
+              value={qualVal(candidate["Communication"])}
+            />
+          </div>
+        </div>
 
         {/* Technical Skills */}
         <div>
