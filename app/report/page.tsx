@@ -426,6 +426,40 @@ function ErrorState({
   );
 }
 
+const FeedbackDisplay = ({feedback}: {feedback: string}) => {
+  const { feedbackText, actionItems } = parseFeedback(feedback);
+
+  return (
+    <div className="space-y-8">
+      {/* 1. Qualitative Feedback Section */}
+      <div>
+        <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+            {feedbackText}
+          </p>
+        </div>
+      </div>
+
+      {/* 2. Action Items Section */}
+      {actionItems.length > 0 && (
+        <div>
+            <SectionLabel>Action Items</SectionLabel>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {actionItems.map((item, index) => (
+              <div 
+                key={index} 
+                className="flex items-start gap-3 border bg-white border-gray-200 p-4 rounded-lg shadow-sm"
+              >
+                <CheckCircle className="w-5 h-5 text-black mt-0.5 shrink-0" />
+                <span className="text-sm font-medium text-black">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 // ─── Main Report ──────────────────────────────────────────────────────────────
 
