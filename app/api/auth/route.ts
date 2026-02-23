@@ -10,6 +10,16 @@ export async function POST(req: Request) {
     const mobileRaw = String(body.mobile || "").trim();
     const key = String(body.key || "").trim();
 
+    if (mobileRaw && mobileRaw.length === 36) {
+
+      console.log(mobileRaw, "admin")
+      const ok = mobileRaw === ADMIN_ENV;
+      if (!ok) {
+        return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+      }
+      const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "2h" });
+      return NextResponse.json({ token });
+    }
 
 
     return NextResponse.json({ error: "Missing credentials" }, { status: 400 });
