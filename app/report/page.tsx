@@ -275,7 +275,27 @@ function SkillCard({
         />
       </div>
 
-     
+      {(theory || coding) && (
+        <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gray-50">
+          {[
+            ["Theory", theory],
+            ["Coding", coding],
+          ].map(
+            ([k, v]) =>
+              v && (
+                <div
+                  key={k as string}
+                  className="bg-gray-50 rounded-lg p-2.5 border border-gray-100"
+                >
+                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide mb-1">
+                    {k}
+                  </p>
+                  <p className="text-xs text-black leading-relaxed">{v}</p>
+                </div>
+              ),
+          )}
+        </div>
+      )}
     </div>
   );
 }
