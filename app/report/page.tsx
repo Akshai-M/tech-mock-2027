@@ -428,7 +428,40 @@ function Report({
             </span>
           </div>
 
-         
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <MetaChip
+              label="Year of Graduation"
+              value={String(candidate["YOG"] ?? "—")}
+            />
+            <MetaChip
+              label="Interview Date"
+              value={formatDate(String(candidate["Interview Date"] ?? ""))}
+            />
+            <MetaChip
+              label="Interview Time"
+              value={formatTime(String(candidate["Interview Time"] ?? ""))}
+            />
+            <div className="bg-gray-50 border border-gray-100 rounded-xl p-3 sm:p-4">
+              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1">
+                Resume
+              </p>
+              {candidate["Candidate Resume Link"] ? (
+                <div className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex gap-1">
+                    <ExternalLink className="size-4" />
+
+                  <a
+                    href={candidate["Candidate Resume Link"] ?? "#"}
+                    target="_blank"
+                    
+                  >
+                    View Resume
+                  </a>
+                </div>
+              ) : (
+                "-"
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Overall Performance */}
