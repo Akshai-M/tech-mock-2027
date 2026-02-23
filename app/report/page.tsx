@@ -1,0 +1,173 @@
+"use client";
+import { useSearchParams, useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { useState, useEffect, Suspense } from "react";
+import { Candidate } from "@/types/candidate";
+import { Loader2, AlertCircle, ArrowLeft, ExternalLink } from "lucide-react";
+
+// ─── API ──────────────────────────────────────────────────────────────────────
+
+async function fetchCandidate(mobile: string): Promise<Candidate> {
+  const res = await axios.get(`/api/students/${mobile}`);
+  return res.data;
+}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function formatDate(dateStr: string) {
+  if (!dateStr) return "—";
+  try {
+    return new Date(dateStr).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
+
+
+function qualVal(v: unknown): string | null {
+  const s = String(v ?? "").trim();
+  return s && s !== "#N/A" ? s : null;
+}
+
+
+
+// ─── Skill config ─────────────────────────────────────────────────────────────
+
+
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+function SkillCard({
+  candidate,
+  skill,
+}: {
+  candidate: Candidate;
+  skill: (typeof SKILLS)[number];
+}) {
+  const [barWidth, setBarWidth] = useState(0);
+  const rating = Number(candidate[skill.ratingKey as keyof Candidate] ?? 0);
+  const level = getLevel(rating, skill.cutoff);
+  const pct = (rating / 5) * 100;
+  const theory = qualVal(candidate[skill.theoryKey as keyof Candidate]);
+  const coding = qualVal(candidate[skill.codingKey as keyof Candidate]);
+
+  useEffect(() => {
+    const t = setTimeout(() => setBarWidth(pct), 300 + Math.random() * 200);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+      <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <span className="font-semibold text-sm text-gray-900">
+          {skill.name}
+        </span>
+        <div className="flex items-center gap-2">
+          <span className={`font-bold text-sm ${level.text}`}>
+            {rating}
+            <span className="text-xs text-gray-400 font-normal">/5</span>
+          </span>
+          <span
+            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${level.text} ${level.bg} ${level.border}`}
+          >
+            {level.label}
+          </span>
+        </div>
+      </div>
+
+      <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden mb-3">
+        <div
+          className={`h-full rounded-full ${level.width} ${level.bar} transition-all duration-700 ease-out`}
+        />
+      </div>
+
+     
+    </div>
+  );
+}
+
+
+
+// ─── States ───────────────────────────────────────────────────────────────────
+
+
+
+
+// ─── Main Report ──────────────────────────────────────────────────────────────
+
+function Report({
+  candidate,
+  onBack,
+}: {
+  candidate: Candidate;
+  onBack: () => void;
+}) {
+  const fsRating = Number(
+    candidate["Overall FS Rating \n(1-10)\nCutoff - 5"] ?? 0,
+  );
+  const ntScore = Number(
+    candidate["Final Non tech score\n(cut off - avg 3)"] ?? 0,
+  );
+  const fsLevel = getLevel(fsRating, 5);
+  const ntLevel = getLevel(ntScore, 3);
+  const status = String(candidate["Interview Status"] ?? "");
+  const feedback = qualVal(candidate["Final feedback from interviewer"]);
+  const recording = qualVal(candidate["Interview Recordings"]);
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-20">
+      {/* Sticky header */}
+     
+
+      <div
+        className="w-full md:w-4/5 mx-auto px-4 sm:px-0 pt-8 space-y-8"
+        style={{ maxWidth: "100%" }}
+      >
+        {/* Profile Card */}
+        
+
+        {/* Overall Performance */}
+        
+
+       
+
+        {/* Technical Skills */}
+       
+
+        {/* Soft Skills */}
+
+        {/* Interviewer Feedback */}
+     
+
+        {/* Footer */}
+        <p className="text-center text-xs text-gray-400 pt-4">
+          Confidential · {formatDate(String(candidate["Interview Date"] ?? ""))}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ─── Page shell ───────────────────────────────────────────────────────────────
+
+
+
+export default function ReportPage() {
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <ReportPageInner />
+    </Suspense>
+  );
+}
