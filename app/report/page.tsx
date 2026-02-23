@@ -28,7 +28,18 @@ function formatDate(dateStr: string) {
   }
 }
 
-
+function formatTime(timeStr: string) {
+  if (!timeStr) return "—";
+  try {
+    return new Date(timeStr).toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  } catch {
+    return timeStr;
+  }
+}
 
 function qualVal(v: unknown): string | null {
   const s = String(v ?? "").trim();
