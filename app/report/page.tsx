@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useState, useEffect, Suspense } from "react";
 import { Candidate } from "@/types/candidate";
-import { Loader2, AlertCircle, ArrowLeft, ExternalLink } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, ExternalLink, CheckCircle, MessageSquare, ListTodo } from "lucide-react";
 
 // ─── API ──────────────────────────────────────────────────────────────────────
 
@@ -140,6 +140,18 @@ function getLevel(rating: number, cutoff: number) {
     width: "w-0",
   };
 }
+
+const parseFeedback = (rawText) => {
+  if (!rawText) return { feedbackText: "", actionItems: [] };
+
+  const sections = rawText.split("SECTION:ACTION_ITEMS");
+  const feedbackText = sections[0].replace("SECTION:FEEDBACK", "").trim();
+  const actionItems = sections[1] 
+    ? sections[1].split("|").map(item => item.trim()) 
+    : [];
+
+  return { feedbackText, actionItems };
+};
 
 // ─── Skill config ─────────────────────────────────────────────────────────────
 
@@ -414,6 +426,7 @@ function ErrorState({
   );
 }
 
+
 // ─── Main Report ──────────────────────────────────────────────────────────────
 
 function Report({
@@ -465,7 +478,7 @@ function Report({
         style={{ maxWidth: "100%" }}
       >
         {/* Profile Card */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-xl p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight tracking-tight">
@@ -529,7 +542,7 @@ function Report({
         {/* Overall Performance */}
         <div>
           <SectionLabel>Overall Performance</SectionLabel>
-          <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+          <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
               {/* Non-Tech Score */}
               <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
@@ -624,18 +637,12 @@ function Report({
 
         {/* Soft Skills */}
 
-        {/* Interviewer Feedback */}
         {feedback && (
           <div>
             <SectionLabel>Interviewer Feedback</SectionLabel>
-            <div className="bg-white border border-gray-200 border-l-4 border-l-indigo-500 rounded-2xl p-6 shadow-sm">
-              <p className="text-sm text-black normal-case leading-relaxed mb-4">
-                {feedback[0].toUpperCase() + feedback.slice(1)}
-              </p>
-            </div>
+            <FeedbackDisplay feedback={feedback} />
           </div>
         )}
-
         {/* Footer */}
         <p className="text-center text-xs text-gray-400 pt-4">
           Confidential · {formatDate(String(candidate["Interview Date"] ?? ""))}
