@@ -589,7 +589,31 @@ function Report({
 
 // ─── Page shell ───────────────────────────────────────────────────────────────
 
+function ReportPageInner() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const mobile = params.get("mobile") ?? "";
 
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["candidate", mobile],
+    queryFn: () => fetchCandidate(mobile),
+    enabled: !!mobile,
+    retry: false,
+  });
+
+  const handleBack = () => router.push("/login");
+
+  if (!mobile) {
+    router.replace("/login");
+    return null;
+  }
+
+  if (isLoading) return <LoadingState />;
+  if (isError || !data)
+    return <ErrorState mobile={mobile} onBack={handleBack} />;
+
+  return <Report candidate={data} onBack={handleBack} />;
+}
 
 export default function ReportPage() {
   return (
