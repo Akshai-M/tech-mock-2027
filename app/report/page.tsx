@@ -147,7 +147,45 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 
 
+function RadialScore({
+  value,
+  max,
+  color,
+  label,
+  sublabel,
+}: {
+  value: number;
+  max: number;
+  color: string;
+  label: string;
+  sublabel: string;
+}) {
+  const [anim, setAnim] = useState(0);
+  const size = 100;
+  const sw = 8;
+  const r = (size - sw * 2) / 2;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - Math.min(anim / max, 1));
 
+  useEffect(() => {
+    const t = setTimeout(() => {
+      let v = 0;
+      const step = value / 40;
+      const iv = setInterval(() => {
+        v += step;
+        if (v >= value) {
+          setAnim(value);
+          clearInterval(iv);
+        } else setAnim(v);
+      }, 20);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [value]);
+
+  return (
+    
+  );
+}
 
 function SkillCard({
   candidate,
