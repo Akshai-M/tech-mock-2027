@@ -470,7 +470,14 @@ function Report({
        
 
         {/* Technical Skills */}
-       
+        <div>
+          <SectionLabel>Technical Skills</SectionLabel>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {SKILLS.map((skill) => (
+              <SkillCard key={skill.name} candidate={candidate} skill={skill} />
+            ))}
+          </div>
+        </div>
 
         {/* Soft Skills */}
 
