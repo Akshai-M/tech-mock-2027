@@ -145,7 +145,16 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-
+function MetaChip({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="bg-gray-50 border border-gray-100 rounded-xl p-3 sm:p-4">
+      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1">
+        {label}
+      </p>
+      <p className="text-sm font-semibold text-gray-800 truncate">{value}</p>
+    </div>
+  );
+}
 
 function RadialScore({
   value,
