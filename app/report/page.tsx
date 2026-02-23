@@ -382,7 +382,20 @@ function Report({
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
       {/* Sticky header */}
-     
+      <div className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div className="w-[80%] max-w-none mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-gray-900 transition"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
+          <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+            Report
+          </span>
+          <div className="w-16" />
+        </div>
+      </div>
 
       <div
         className="w-full md:w-4/5 mx-auto px-4 sm:px-0 pt-8 space-y-8"
