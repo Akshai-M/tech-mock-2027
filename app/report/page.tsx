@@ -48,14 +48,23 @@ function qualVal(v: unknown): string | null {
 
 function getLevel(rating: number, cutoff: number) {
   console.log(rating);
-  if (rating > 4)
+  if (rating === 5)
+    return {
+      label: "Excellent",
+      text: "text-blue-700",
+      bg: "bg-blue-50",
+      border: "border-blue-200",
+      bar: "bg-blue-500",
+      width: "w-full",
+    };
+  if (rating >= 4 && rating <= 5)
     return {
       label: "Good",
       text: "text-emerald-700",
       bg: "bg-emerald-50",
       border: "border-emerald-200",
       bar: "bg-emerald-500",
-      width: "w-full",
+      width: "w-5/6",
     };
   if (rating >= 3 && rating <= 4)
     return {
@@ -373,11 +382,14 @@ function Report({
   const ntScore = Number(
     candidate["Final Non tech score\n(cut off - avg 3)"] ?? 0,
   );
+  const feRating = Number(candidate["Overall FE Rating (1-5)\nCutoff - 2.5"] ?? 0);
+  const beRating = Number(candidate["Overall BE Rating (1-5)\nCutoff - 2.5"] ?? 0);
   const fsLevel = getLevel(fsRating, 5);
   const ntLevel = getLevel(ntScore, 3);
+  const feLevel = getLevel(feRating, 2.5);
+  const beLevel = getLevel(beRating, 2.5);
   const status = String(candidate["Interview Status"] ?? "");
   const feedback = qualVal(candidate["Final feedback from interviewer"]);
-  const recording = qualVal(candidate["Interview Recordings"]);
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
@@ -418,11 +430,11 @@ function Report({
             </div>
             <span
               className={`self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border
-              ${
-                status.toLowerCase() === "completed"
-                  ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-                  : "text-gray-500 bg-gray-100 border-gray-200"
-              }`}
+             ${
+               status.toLowerCase() === "completed"
+                 ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                 : "text-gray-500 bg-gray-100 border-gray-200"
+             }`}
             >
               {status || "—"}
             </span>
@@ -447,12 +459,11 @@ function Report({
               </p>
               {candidate["Candidate Resume Link"] ? (
                 <div className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex gap-1">
-                    <ExternalLink className="size-4" />
+                  <ExternalLink className="size-4" />
 
                   <a
                     href={candidate["Candidate Resume Link"] ?? "#"}
                     target="_blank"
-                    
                   >
                     View Resume
                   </a>
@@ -468,7 +479,7 @@ function Report({
         <div>
           <SectionLabel>Overall Performance</SectionLabel>
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+            <div className="grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
               {/* FS Score */}
               <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
                 <RadialScore
@@ -500,37 +511,34 @@ function Report({
                   {ntLevel.label}
                 </span>
               </div>
-
-              {/* Summary + Recording */}
-              <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">
-                <div>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                    Summary
-                  </p>
-                  <div className="space-y-2">
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      - Self Introduction:{" "}
-                      <span className="font-semibold text-gray-800">
-                        {qualVal(candidate["Self Introduction"]) ?? "—"}
-                      </span>
-                      <br />
-                    </p>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      - Project Explanation:{" "}
-                      <span className="font-semibold text-gray-800">
-                        {qualVal(candidate["Project Explanation"]) ?? "—"}
-                      </span>
-                      <br />
-                    </p>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      - Communication:{" "}
-                      <span className="font-semibold text-gray-800">
-                        {qualVal(candidate["Communication"]) ?? "—"}
-                      </span>
-                      <br />
-                    </p>
-                  </div>
-                </div>
+              {/* Frontend Rating */}
+              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
+                <RadialScore
+                  value={feRating}
+                  max={5}
+                  color="#10b981"
+                  label="Frontend Rating"
+                  sublabel="Cutoff: 3 / 5"
+                />
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${feLevel.text} ${feLevel.bg} ${feLevel.border}`}
+                >
+                  {feLevel.label}
+                </span>
+              </div>
+              <div className="flex flex-col items-center gap-3 p-6 sm:p-8">
+                <RadialScore
+                  value={beRating}
+                  max={5}
+                  color="#8b5cf6"
+                  label="Backend Rating"
+                  sublabel="Cutoff: 3 / 5"
+                />
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${beLevel.text} ${beLevel.bg} ${beLevel.border}`}
+                >
+                  {beLevel.label}
+                </span>
               </div>
             </div>
           </div>
