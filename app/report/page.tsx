@@ -320,7 +320,16 @@ function SoftSkillCard({
 
 // ─── States ───────────────────────────────────────────────────────────────────
 
-
+function LoadingState() {
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3 text-gray-400">
+        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+        <p className="text-sm font-medium">Fetching your report…</p>
+      </div>
+    </div>
+  );
+}
 
 
 // ─── Main Report ──────────────────────────────────────────────────────────────
