@@ -46,7 +46,44 @@ function qualVal(v: unknown): string | null {
   return s && s !== "#N/A" ? s : null;
 }
 
-
+function getLevel(rating: number, cutoff: number) {
+  console.log(rating);
+  if (rating > 4)
+    return {
+      label: "Good",
+      text: "text-emerald-700",
+      bg: "bg-emerald-50",
+      border: "border-emerald-200",
+      bar: "bg-emerald-500",
+      width: "w-full",
+    };
+  if (rating >= 3 && rating <= 4)
+    return {
+      label: "Average",
+      text: "text-amber-700",
+      bg: "bg-amber-50",
+      border: "border-amber-200",
+      bar: "bg-amber-400",
+      width: "w-1/2",
+    };
+  if (rating >= 1 && rating <= 3)
+    return {
+      label: "Needs Work",
+      text: "text-red-700",
+      bg: "bg-red-50",
+      border: "border-red-200",
+      bar: "bg-red-500",
+      width: "w-1/3",
+    };
+  return {
+    label: "Not Assessed",
+    text: "text-gray-500",
+    bg: "bg-gray-100",
+    border: "border-gray-200",
+    bar: "bg-gray-300",
+    width: "w-0",
+  };
+}
 
 // ─── Skill config ─────────────────────────────────────────────────────────────
 
