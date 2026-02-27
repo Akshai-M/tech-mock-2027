@@ -4,16 +4,14 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useState, useEffect, Suspense } from "react";
 import { Candidate } from "@/types/candidate";
-import { Loader2, AlertCircle, ArrowLeft, ExternalLink, CheckCircle, MessageSquare, ListTodo } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, ExternalLink, CheckCircle } from "lucide-react";
 
-// ─── API ──────────────────────────────────────────────────────────────────────
 
 async function fetchCandidate(mobile: string): Promise<Candidate> {
   const res = await axios.get(`/api/students/${mobile}`);
   return res.data;
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function formatDate(dateStr: string) {
   if (!dateStr) return "—";
@@ -47,7 +45,6 @@ function qualVal(v: unknown): string | null {
 }
 
 function getFsLevel(rating: number) {
-  console.log(rating);
   if (rating === 10)
     return {
       label: "Excellent",
@@ -94,7 +91,6 @@ function getFsLevel(rating: number) {
   };
 }
 function getLevel(rating: number, cutoff: number) {
-  console.log(rating);
   if (rating === 5)
     return {
       label: "Excellent",
@@ -141,19 +137,18 @@ function getLevel(rating: number, cutoff: number) {
   };
 }
 
-const parseFeedback = (rawText) => {
+const parseFeedback = (rawText: string) => {
   if (!rawText) return { feedbackText: "", actionItems: [] };
 
   const sections = rawText.split("SECTION:ACTION_ITEMS");
   const feedbackText = sections[0].replace("SECTION:FEEDBACK", "").trim();
   const actionItems = sections[1] 
-    ? sections[1].split("|").map(item => item.trim()) 
+    ? sections[1].split("|").map((item: string) => item.trim()) 
     : [];
 
   return { feedbackText, actionItems };
 };
 
-// ─── Skill config ─────────────────────────────────────────────────────────────
 
 const SKILLS = [
   {
@@ -200,7 +195,6 @@ const SKILLS = [
   },
 ] as const;
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -386,7 +380,6 @@ function SoftSkillCard({
   );
 }
 
-// ─── States ───────────────────────────────────────────────────────────────────
 
 function LoadingState() {
   return (
@@ -431,7 +424,7 @@ const FeedbackDisplay = ({feedback}: {feedback: string}) => {
 
   return (
     <div className="space-y-8">
-      {/* 1. Qualitative Feedback Section */}
+      {/* Qualitative Feedback Section */}
       <div>
         <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
           <p className="text-gray-700 leading-relaxed whitespace-pre-line">
@@ -440,18 +433,18 @@ const FeedbackDisplay = ({feedback}: {feedback: string}) => {
         </div>
       </div>
 
-      {/* 2. Action Items Section */}
+      {/* Action Items Section */}
       {actionItems.length > 0 && (
         <div>
             <SectionLabel>Action Items</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {actionItems.map((item, index) => (
+            {actionItems.map((item: string, index: number) => (
               <div 
-                key={index} 
-                className="flex items-start gap-3 border bg-white border-gray-200 p-4 rounded-lg shadow-sm"
+              key={index} 
+              className="flex items-start gap-3 border bg-white border-gray-200 p-4 rounded-lg shadow-sm"
               >
-                <CheckCircle className="w-5 h-5 text-black mt-0.5 shrink-0" />
-                <span className="text-sm font-medium text-black">{item}</span>
+              <CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" />
+              <span className="text-sm font-medium text-black">{item}</span>
               </div>
             ))}
           </div>
@@ -461,7 +454,6 @@ const FeedbackDisplay = ({feedback}: {feedback: string}) => {
   );
 };
 
-// ─── Main Report ──────────────────────────────────────────────────────────────
 
 function Report({
   candidate,
@@ -686,7 +678,6 @@ function Report({
   );
 }
 
-// ─── Page shell ───────────────────────────────────────────────────────────────
 
 function ReportPageInner() {
   const router = useRouter();
