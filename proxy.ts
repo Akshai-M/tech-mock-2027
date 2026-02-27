@@ -18,7 +18,28 @@ function verifyToken(token: string | undefined): boolean {
   return token === ADMIN_ENV;
 }
 
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
 
+  if (pathname === "/" || pathname.startsWith("/api/admin")) {
+    const cookieVal = req.cookies.get("adminToken")?.value;
+    const authHeader = (req.headers.get("authorization") || "").replace(
+      /^Bearer\s+/i,
+      "",
+    );
+
+    const valid = verifyToken(cookieVal) || verifyToken(authHeader);
+
+    if (valid) {
+      return NextResponse.next();
+    }
+
+    const loginUrl = new URL("/login", req.url);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: ["/", "/api/admin/:path*"],
