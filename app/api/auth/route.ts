@@ -8,11 +8,8 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const mobileRaw = String(body.mobile || "").trim();
-    const key = String(body.key || "").trim();
 
-    if (mobileRaw && mobileRaw.length === 36) {
-
-      console.log(mobileRaw, "admin")
+    if (mobileRaw.length === 36) {
       const ok = mobileRaw === ADMIN_ENV;
       if (!ok) {
         return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
@@ -21,11 +18,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ token });
     }
 
-    if (mobileRaw && mobileRaw.length <= 10) {
-        console.log(mobileRaw, "student")
+    if (mobileRaw.length > 0 && mobileRaw.length <= 15) {
       const cleaned = mobileRaw.replace(/\D/g, "");
       if (!/^[0-9]{10,12}$/.test(cleaned)) {
-        return NextResponse.json({ error: "Invalid mobile" }, { status: 400 });
+        return NextResponse.json({ error: "Invalid mobile number. Please enter a 10-digit number." }, { status: 400 });
       }
       return NextResponse.json({ mobile: cleaned });
     }
